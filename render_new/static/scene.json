@@ -1,0 +1,390 @@
+{
+  "coordinate_system": "chrono_z_up",
+  "road_half_width": 3.5,
+  "road_arm_length": 25,
+  "car_spawn_distance_from_center": 8,
+  "bike_spawn_distance_from_center": 8,
+  "static_boxes": [
+    {
+      "id": "road_w",
+      "pos": [
+        -12.5,
+        0,
+        -0.01
+      ],
+      "size": [
+        25,
+        7,
+        0.02
+      ],
+      "color": [
+        0.22,
+        0.22,
+        0.24
+      ]
+    },
+    {
+      "id": "road_s",
+      "pos": [
+        0,
+        -12.5,
+        -0.005
+      ],
+      "size": [
+        7,
+        25,
+        0.02
+      ],
+      "color": [
+        0.22,
+        0.22,
+        0.24
+      ]
+    },
+    {
+      "id": "road_ne",
+      "pos": [
+        1.75,
+        1.75,
+        -0.005
+      ],
+      "size": [
+        3.5,
+        3.5,
+        0.02
+      ],
+      "color": [
+        0.22,
+        0.22,
+        0.24
+      ]
+    },
+    {
+      "id": "wall_sw",
+      "pos": [
+        -14.3625,
+        -14.3625,
+        1.75
+      ],
+      "size": [
+        21.275,
+        21.275,
+        3.5
+      ],
+      "color": [
+        0.22,
+        0.22,
+        0.24
+      ]
+    },
+    {
+      "id": "wall_south_e",
+      "pos": [
+        3.725,
+        -12.5,
+        1.75
+      ],
+      "size": [
+        0.45,
+        25,
+        3.5
+      ],
+      "color": [
+        0.38,
+        0.38,
+        0.40
+      ]
+    }
+  ],
+  "dynamic_proxies": {
+    "car": {
+      "size": [
+        4.63,
+        1.89,
+        1.42
+      ],
+      "color": [
+        0.15,
+        0.25,
+        0.55
+      ]
+    },
+    "bike": {
+      "size": [
+        1.56,
+        0.36,
+        1.44
+      ],
+      "color": [
+        0.95,
+        0.95,
+        0.95
+      ]
+    },
+    "bike_model": {
+      "use_detailed": true,
+      "source": "large wheels r=0.35 w=0.25 retro; yaw=95deg (~5deg to relay wall)",
+      "parts_count": 9,
+      "parts": [
+        {
+          "id": "wheel_rear",
+          "shape": "wheel_disc",
+          "offset": [
+            -0.3,
+            0.0,
+            0.0
+          ],
+          "radius": 0.35,
+          "width": 0.25,
+          "color": [
+            0.95,
+            0.95,
+            0.95
+          ],
+          "reflective": true
+        },
+        {
+          "id": "wheel_front",
+          "shape": "wheel_disc",
+          "offset": [
+            0.7,
+            0.0,
+            0.0
+          ],
+          "radius": 0.35,
+          "width": 0.25,
+          "color": [
+            0.95,
+            0.95,
+            0.95
+          ],
+          "reflective": true
+        },
+        {
+          "id": "top_tube",
+          "shape": "tube",
+          "offset": [
+            0.15000000000000002,
+            0.0,
+            0.54
+          ],
+          "a": [
+            -0.1,
+            0.0,
+            0.58
+          ],
+          "b": [
+            0.4,
+            0.0,
+            0.5
+          ],
+          "size": [
+            0.5063595560468865,
+            0.1,
+            0.04
+          ],
+          "thickness": 0.1,
+          "section": 0.04,
+          "color": [
+            0.95,
+            0.95,
+            0.95
+          ],
+          "reflective": true
+        },
+        {
+          "id": "seat_tube",
+          "shape": "tube",
+          "offset": [
+            -0.2,
+            0.0,
+            0.29
+          ],
+          "a": [
+            -0.3,
+            0.0,
+            0.0
+          ],
+          "b": [
+            -0.1,
+            0.0,
+            0.58
+          ],
+          "size": [
+            0.6135144660071187,
+            0.1,
+            0.04
+          ],
+          "thickness": 0.1,
+          "section": 0.04,
+          "color": [
+            0.95,
+            0.95,
+            0.95
+          ],
+          "reflective": true
+        },
+        {
+          "id": "front_stay",
+          "shape": "tube",
+          "offset": [
+            0.3,
+            0.0,
+            0.29
+          ],
+          "a": [
+            0.7,
+            0.0,
+            0.0
+          ],
+          "b": [
+            -0.1,
+            0.0,
+            0.58
+          ],
+          "size": [
+            0.98812954616285,
+            0.1,
+            0.04
+          ],
+          "thickness": 0.1,
+          "section": 0.04,
+          "color": [
+            0.95,
+            0.95,
+            0.95
+          ],
+          "reflective": true
+        },
+        {
+          "id": "rider_torso",
+          "offset": [
+            0.15000000000000002,
+            0.0,
+            0.72
+          ],
+          "size": [
+            0.28,
+            0.2,
+            0.42
+          ],
+          "color": [
+            0.95,
+            0.95,
+            0.95
+          ],
+          "reflective": true
+        },
+        {
+          "id": "rider_head",
+          "shape": "sphere",
+          "offset": [
+            0.23000000000000004,
+            0.0,
+            1.03
+          ],
+          "radius": 0.1,
+          "color": [
+            0.95,
+            0.95,
+            0.95
+          ],
+          "reflective": true
+        },
+        {
+          "id": "arm_right",
+          "offset": [
+            0.31000000000000005,
+            0.12,
+            0.77
+          ],
+          "size": [
+            0.24,
+            0.06,
+            0.06
+          ],
+          "color": [
+            0.95,
+            0.95,
+            0.95
+          ],
+          "reflective": true
+        },
+        {
+          "id": "arm_left",
+          "offset": [
+            0.31000000000000005,
+            -0.12,
+            0.77
+          ],
+          "size": [
+            0.24,
+            0.06,
+            0.06
+          ],
+          "color": [
+            0.95,
+            0.95,
+            0.95
+          ],
+          "reflective": true
+        }
+      ]
+    }
+  },
+  "mitsuba": {
+    "variant": "cuda_ad_rgb",
+    "spp": 128,
+    "max_depth": 8,
+    "film_width": 128,
+    "film_height": 128,
+    "temporal_bins": 256,
+    "start_opl": 1.85,
+    "bin_width_opl": 0.006,
+    "fov": 60.0
+  },
+  "nlos": {
+    "relay_wall_id": "wall_south_e",
+    "relay_wall_mode": "wall",
+    "relay_wall_face": "-X",
+    "sensor_mount": "car",
+    "sensor_car_offset": [
+      0.5,
+      0,
+      1.35
+    ],
+    "camera_car_offset": [
+      0.5,
+      0,
+      1.35
+    ],
+    "laser_fov": 0.25,
+    "scan_type": "confocal",
+    "film_width": 128,
+    "film_height": 128,
+    "focus_pixel": [
+      64,
+      64
+    ],
+    "filter_bounces": -1,
+    "laser_irradiance": [
+      1200.0,
+      1200.0,
+      1200.0
+    ],
+    "confocal_scene_refresh_every": 32,
+    "confocal_render_opl_mode": "full_nlos_bike",
+    "auto_start_opl": true,
+    "auto_start_opl_mode": "full_nlos_bike",
+    "account_first_and_last_bounces": true,
+    "start_opl": 1.85,
+    "bin_width_opl": 0.006,
+    "temporal_bins": 256,
+    "fixed_temporal_bins": true,
+    "lpp_mode": true,
+    "fbp_patch_half_y": 1.2,
+    "include_bike": true,
+    "include_car": false,
+    "intensity_photon_scale": 1000000.0
+  }
+}

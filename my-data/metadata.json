@@ -1,0 +1,181 @@
+{
+  "dataset": "my-data",
+  "task": "location_regression",
+  "layout": "DENALI raw capture folders",
+  "input_shape_per_file": [
+    3,
+    3,
+    3,
+    128
+  ],
+  "exploded_sample_shape": [
+    3,
+    3,
+    128
+  ],
+  "factors": {
+    "n_yaw": 15,
+    "yaw_step_deg": 24.0,
+    "materials": {
+      "a": "full-bike RetroreflectiveBSDF",
+      "b": "upper-body-only RetroreflectiveBSDF (torso/head/arms)"
+    },
+    "sizes": {
+      "small": 1.0,
+      "large": 1.15
+    },
+    "lightings": {
+      "lightoff": "Poisson(clean)",
+      "lighton": "Poisson(clean*1.05+8.0)"
+    },
+    "n_locations": 100,
+    "n_repeats": 3
+  },
+  "n_object_size_specs": 60,
+  "n_folders_expected": 120,
+  "n_files_expected": 12000,
+  "n_exploded_samples_expected": 36000,
+  "wall_layout": {
+    "layout_name": "southband9",
+    "face_x": 3.5,
+    "layout": "explicit 9 points packed row-major into cube[iy,ix,:]; NOT a uniform Y×Z lattice",
+    "y_span": [
+      -10.5,
+      -9.2
+    ],
+    "z_span": [
+      0.5,
+      1.15
+    ],
+    "points": {
+      "0_0": [
+        3.5,
+        -10.5,
+        0.5
+      ],
+      "0_1": [
+        3.5,
+        -10.5,
+        0.8
+      ],
+      "0_2": [
+        3.5,
+        -10.5,
+        1.15
+      ],
+      "1_0": [
+        3.5,
+        -9.85,
+        0.5
+      ],
+      "1_1": [
+        3.5,
+        -9.85,
+        0.8
+      ],
+      "1_2": [
+        3.5,
+        -9.85,
+        1.15
+      ],
+      "2_0": [
+        3.5,
+        -9.2,
+        0.5
+      ],
+      "2_1": [
+        3.5,
+        -9.2,
+        0.8
+      ],
+      "2_2": [
+        3.5,
+        -9.2,
+        1.15
+      ]
+    },
+    "points_flat_order": [
+      [
+        3.5,
+        -10.5,
+        0.5
+      ],
+      [
+        3.5,
+        -10.5,
+        0.8
+      ],
+      [
+        3.5,
+        -10.5,
+        1.15
+      ],
+      [
+        3.5,
+        -9.85,
+        0.5
+      ],
+      [
+        3.5,
+        -9.85,
+        0.8
+      ],
+      [
+        3.5,
+        -9.85,
+        1.15
+      ],
+      [
+        3.5,
+        -9.2,
+        0.5
+      ],
+      [
+        3.5,
+        -9.2,
+        0.8
+      ],
+      [
+        3.5,
+        -9.2,
+        1.15
+      ]
+    ]
+  },
+  "opl_cprime": {
+    "bin_width_opl_m": 0.04451410141312476,
+    "temporal_bins": 128,
+    "coverage_all": 1.0,
+    "start_opl_grid_m": [
+      [
+        36.120409360735465,
+        36.117235370312486,
+        36.20779248801935
+      ],
+      [
+        35.88457141368133,
+        35.872595377354045,
+        35.94560106188583
+      ],
+      [
+        35.867781176838704,
+        35.8468071968008,
+        35.901689999158684
+      ]
+    ]
+  },
+  "spad_laser": {
+    "sensor_origin": [
+      -7.499536560388046,
+      0.0,
+      2.3998282652292375
+    ],
+    "note": "fixed confocal; bike moves (DENALI-style)"
+  },
+  "render": {
+    "spp": 2048,
+    "intensity_photon_scale": 1000000.0,
+    "variant": "cuda_ad_rgb"
+  },
+  "bike_positions": "assets/bike_positions.json"
+}

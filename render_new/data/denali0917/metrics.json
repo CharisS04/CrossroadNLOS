@@ -1,0 +1,46 @@
+{
+  "best_epoch": 44,
+  "val": {
+    "mse": 0.10311509668827057,
+    "rmse": 0.32111539466097005,
+    "mae": 0.24937118589878082,
+    "x_mse": 0.13548240065574646,
+    "y_mse": 0.07074778527021408,
+    "x_mae": 0.290492981672287,
+    "y_mae": 0.20824940502643585
+  },
+  "test": {
+    "mse": 0.10174515098333359,
+    "rmse": 0.3189751573137532,
+    "mae": 0.24518145620822906,
+    "x_mse": 0.1449068784713745,
+    "y_mse": 0.058583442121744156,
+    "x_mae": 0.2972680330276489,
+    "y_mae": 0.19309484958648682
+  },
+  "checkpoint": "render_new\\data\\denali0917\\best_val_reg_1dcnn_denali0917.pth",
+  "elapsed_sec": 568.8869998455048,
+  "config": {
+    "lr": 0.001,
+    "num_epochs": 60,
+    "batch_size": 64,
+    "random_state": 42,
+    "log_transform": false,
+    "normalize": false,
+    "init_ckpt": "denali-main\\benchmark\\main_table\\checkpoints\\reg_1dcnn.pth",
+    "from_scratch": false,
+    "data_dir": "my-data\\data",
+    "positions": "my-data\\assets\\bike_positions.json",
+    "split": "location-grouped 70/15/15",
+    "n_samples": {
+      "train": 25200,
+      "val": 5400,
+      "test": 5400
+    }
+  },
+  "n_samples": {
+    "train": 25200,
+    "val": 5400,
+    "test": 5400
+  }
+}

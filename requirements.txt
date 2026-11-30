@@ -1,0 +1,13 @@
+# Training and data loading. Install a platform-appropriate PyTorch build first.
+numpy
+torch
+scikit-learn
+scipy
+joblib
+matplotlib
+tqdm
+PyYAML
+h5py
+# Rendering is optional and requires a compatible GPU/runtime.
+mitsuba
+mitransient

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="310" viewBox="0 0 900 310" role="img" aria-labelledby="title desc">
+<title id="title">Saved simulation coordinate MAE</title>
+<desc id="desc">Direct transfer 6.2822 metres; fine-tuning 0.2452 metres; from scratch 0.2425 metres. Linear scale.</desc>
+<rect width="900" height="310" fill="#f7f9fc"/>
+<g font-family="Arial, sans-serif" fill="#172b4d">
+<text x="32" y="40" font-size="24" font-weight="bold">CrossroadNLOS · Simulation localization</text>
+<text x="32" y="68" font-size="14">Saved test coordinate MAE (metres) · same held-out locations · lower is better</text>
+<text x="32" y="128" font-size="16">Direct transfer</text>
+<rect x="210" y="108" width="521.90" height="28" rx="3" fill="#8190a5"/>
+<text x="741.90" y="128" font-size="16">6.2822 m</text>
+<text x="32" y="181" font-size="16">Fine-tuning</text>
+<rect x="210" y="161" width="20.37" height="28" rx="3" fill="#3478b8"/>
+<text x="240.37" y="181" font-size="16">0.2452 m</text>
+<text x="32" y="234" font-size="16">From scratch</text>
+<rect x="210" y="214" width="20.14" height="28" rx="3" fill="#247e73"/>
+<text x="240.14" y="234" font-size="16">0.2425 m</text>
+<text x="32" y="289" font-size="13">Historical reports only. No real-device validation or new inference is represented.</text>
+</g></svg>
