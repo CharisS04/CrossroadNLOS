@@ -7,7 +7,6 @@ joblib
 matplotlib
 tqdm
 PyYAML
-h5py
 # Rendering is optional and requires a compatible GPU/runtime.
 mitsuba
 mitransient

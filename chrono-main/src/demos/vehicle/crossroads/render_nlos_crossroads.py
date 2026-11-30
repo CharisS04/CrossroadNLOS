@@ -656,26 +656,6 @@ def estimate_render_opl_peak(H: np.ndarray, start_opl: float, bin_width: float) 
     return start_opl + float(curve.argmax()) * bin_width
 
 
-def remap_H_render_to_confocal_opl(
-    H_render: np.ndarray,
-    *,
-    start_render: float,
-    start_confocal: float,
-    render_opl_peak: float,
-    confocal_opl_peak: float,
-    confocal_bins: int,
-    bin_width: float,
-) -> np.ndarray:
-    """Shift mitransient path-length axis to tal confocal round-trip OPL for FBP."""
-    opl_offset = render_opl_peak - confocal_opl_peak
-    H_out = np.zeros((confocal_bins, *H_render.shape[1:]), dtype=np.float32)
-    for i in range(confocal_bins):
-        opl_c = start_confocal + i * bin_width
-        opl_r = opl_c + opl_offset
-        j = int(round((opl_r - start_render) / bin_width))
-        if 0 <= j < H_render.shape[0]:
-            H_out[i] = H_render[j]
-    return H_out
 
 
 def relay_wall_chrono_bounds(static: dict, nlos_cfg: dict) -> dict:
@@ -693,13 +673,6 @@ def relay_wall_chrono_bounds(static: dict, nlos_cfg: dict) -> dict:
     }
 
 
-def chrono_to_tal_points(xyz: np.ndarray, face_x: float) -> np.ndarray:
-    """Chrono south-wall layout → tal relay coords (depth along +Z)."""
-    out = np.empty_like(xyz, dtype=np.float32)
-    out[..., 0] = xyz[..., 1]
-    out[..., 1] = xyz[..., 2]
-    out[..., 2] = face_x - xyz[..., 0]
-    return out
 
 
 def build_fbp_patch_grid(
@@ -747,7 +720,7 @@ def build_fbp_patch_grid(
 
 
 def focus_laser_at_wall_point(relay_wall, laser, point_chrono: list[float]) -> float:
-    """Confocal scan step: aim laser + nlos sensor at a relay-wall point (tal partial-render style)."""
+    """Confocal scan step: aim laser + nlos sensor at a relay-wall point."""
     import mitsuba as mi
     import mitransient as mitr
 
@@ -1131,7 +1104,7 @@ def render_confocal_patch_scan(
     chunk_size: int | None = None,
     scene_reload=None,
 ) -> np.ndarray:
-    """Tal-style confocal scan: one 1×1 render per relay patch pixel (laser = sensor aim)."""
+    """Confocal scan: one 1×1 render per relay patch pixel (laser = sensor aim)."""
     import gc
     import mitsuba as mi
 
@@ -1214,89 +1187,6 @@ def render_confocal_patch_scan(
     return H
 
 
-def write_confocal_capture_hdf5(
-    path: Path,
-    H: np.ndarray,
-    static: dict,
-    frame: dict,
-    nlos_cfg: dict,
-    *,
-    start_opl: float,
-    bin_width_opl: float,
-    render_meta: dict | None = None,
-) -> None:
-    """Write tal T_Sx_Sy HDF5 (same layout as tal render confocal pipeline)."""
-    _TAL_ROOT = Path(__file__).resolve().parents[5] / "tal-0.20.0"
-    if _TAL_ROOT.is_dir() and str(_TAL_ROOT) not in sys.path:
-        sys.path.insert(0, str(_TAL_ROOT))
-
-    from tal.enums import GridFormat, HFormat  # noqa: E402
-    from tal.io.capture_data import NLOSCaptureData  # noqa: E402
-    import tal.io  # noqa: E402
-
-    fbp_start, fbp_bins, fbp_info = resolve_confocal_fbp_opl_window(static, frame, nlos_cfg)
-    confocal_peak = 0.5 * (fbp_info["bike_opl_min"] + fbp_info["bike_opl_max"])
-    render_start = float((render_meta or {}).get("render_start_opl", start_opl))
-    render_peak = float((render_meta or {}).get("render_opl_peak", confocal_peak))
-    H_fbp = remap_H_render_to_confocal_opl(
-        H,
-        start_render=render_start,
-        start_confocal=fbp_start,
-        render_opl_peak=render_peak,
-        confocal_opl_peak=confocal_peak,
-        confocal_bins=fbp_bins,
-        bin_width=bin_width_opl,
-    )
-
-    bounds = relay_wall_chrono_bounds(static, nlos_cfg)
-    face_x = bounds["face_x"]
-    patch_grid, _ = build_fbp_patch_grid(static, frame, nlos_cfg, grid_size=H.shape[1])
-    tal_grid = chrono_to_tal_points(patch_grid, face_x)
-    tal_normals = np.array([0.0, 0.0, 1.0], dtype=np.float32)
-    sensor_normals = np.broadcast_to(tal_normals, tal_grid.shape).copy()
-
-    default_sensor = resolve_relay_wall(nlos_cfg, static.get("static_boxes", []))["default_sensor_origin"]
-    sensor_xyz = chrono_to_tal_points(
-        np.array(resolve_device_origin(frame, nlos_cfg, default_sensor), dtype=np.float32).reshape(1, 3),
-        face_x,
-    ).reshape(3)
-
-    bike = frame.get("bike", {})
-    data = NLOSCaptureData()
-    data.H = np.asarray(H_fbp, dtype=np.float32)
-    data.H_format = HFormat.T_Sx_Sy
-    data.sensor_xyz = sensor_xyz
-    data.laser_xyz = sensor_xyz.copy()
-    data.sensor_grid_xyz = tal_grid
-    data.sensor_grid_normals = sensor_normals
-    data.sensor_grid_format = GridFormat.X_Y_3
-    data.laser_grid_xyz = tal_grid.copy()
-    data.laser_grid_normals = sensor_normals.copy()
-    data.laser_grid_format = GridFormat.X_Y_3
-    data.delta_t = np.float32(bin_width_opl)
-    data.t_start = np.float32(fbp_start)
-    data.t_accounts_first_and_last_bounces = bool(nlos_cfg.get("account_first_and_last_bounces", False))
-    data.scene_info = {
-        "original_format": "crossroads_mitsuba_confocal",
-        "scan_type": "confocal",
-        "opl_remap": {
-            "render_start_opl": render_start,
-            "render_opl_peak": render_peak,
-            "confocal_opl_peak": confocal_peak,
-            "fbp_start_opl": fbp_start,
-        },
-        "relay_wall": {"face": "-X", "face_x": face_x, "depth_axis": "tal +Z (= face_x - chrono_X)"},
-        "volume": {
-            "center": list(map(float, bike.get("pos", [0.0, -7.0, 0.35]))),
-            "size": list(map(float, bike.get("size", [1.1, 0.55, 1.05]))),
-        },
-    }
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tal.io.write_capture(str(path), data)
-    print(
-        f"  wrote confocal HDF5: {path}  H={data.H.shape}  t_start={fbp_start:.3f}  "
-        f"(render peak {render_peak:.2f} m → confocal {confocal_peak:.2f} m)"
-    )
 
 
 def render_nlos_frame(
@@ -1416,20 +1306,6 @@ def render_nlos_frame(
         transient_np = np.transpose(H_confocal, (2, 1, 0))
         render_peak = estimate_render_opl_peak(H_confocal, start_opl, bin_width_opl)
         np.save(frame_out / "steady.npy", np.zeros(1, dtype=np.float32))
-        render_meta = {
-            "render_start_opl": start_opl,
-            "render_opl_peak": render_peak,
-        }
-        write_confocal_capture_hdf5(
-            frame_out / "capture_confocal.hdf5",
-            H_confocal,
-            static,
-            frame,
-            render_cfg,
-            start_opl=start_opl,
-            bin_width_opl=bin_width_opl,
-            render_meta=render_meta,
-        )
     else:
         lbo = focus_laser_on_relay(relay_wall, laser, render_cfg, static, frame)
         img_steady, img_transient = mi.render(scene, spp=spp)

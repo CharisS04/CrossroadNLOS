@@ -15,7 +15,7 @@
 - **构建路口场景与数据接口**：通过 Chrono 场景导出静态几何和逐帧位姿，供独立瞬态渲染流程使用。
 - **建立直方图生成链路**：围绕中继墙采样位置、光程窗口、回射材质、遮挡条件和光子采样构建可配置实验。
 - **组织仿真定位数据**：按目标姿态、反射配置、尺寸、光照后处理、空间位置和噪声重复生成 DENALI 风格数据。
-- **比较三种模型设置**：直接迁移预训练模型、预训练初始化后微调、随机初始化训练；按空间位置分组划分数据。
+- **比较两种模型设置**：直接迁移预训练模型、预训练初始化后微调；按空间位置分组划分数据。
 
 模型使用 DENALI `MediumConv1DNetReg`，不将该网络结构作为本项目原创方法。
 
@@ -32,7 +32,7 @@ flowchart LR
     G --> H[隐藏目标 x y 坐标]
 ```
 
-TAL 噪声实验另有独立脚本。下表对应 `my-data` 的 Poisson 数据生成流程，不应表述为所有实验都使用了完整 TAL 传感器噪声模型。
+下表对应 `my-data` 的 Poisson 数据生成流程。
 
 ## 数据与评估设置
 
@@ -54,25 +54,23 @@ TAL 噪声实验另有独立脚本。下表对应 `my-data` 的 Poisson 数据�
 
 ## 已保存的定位结果
 
-以下数值来自现有结果 JSON，本轮未重新训练或推理。三组均使用同一自建数据和位置划分。
+以下数值来自现有结果 JSON，本轮未重新训练或推理。两组均使用同一自建数据和位置划分。
 
 | 设置 | Test MAE（m） | Test RMSE（m） | X MAE（m） | Y MAE（m） |
 | --- | ---: | ---: | ---: | ---: |
 | DENALI 预训练模型直接迁移 | 6.2822 | 8.5914 | 0.4351 | 12.1292 |
 | DENALI 预训练初始化后微调 | 0.2452 | 0.3190 | 0.2973 | 0.1931 |
-| 随机初始化，从头训练 | 0.2425 | 0.3184 | 0.3042 | 0.1807 |
 
 **指标口径**：MAE 对所有样本和两个坐标分量的绝对误差取平均，即 `(X MAE + Y MAE) / 2`；RMSE 为坐标分量 MSE 的平方根。二者均不是二维欧氏距离误差的均值。
 
-训练设置为 Adam、学习率 `1e-3`、batch size 64、最多 60 epoch，未启用 log transform 或 normalize。依据验证 MAE 保存最佳模型；微调与从头训练记录的最佳 epoch 分别为 44、53。
+训练设置为 Adam、学习率 `1e-3`、batch size 64、最多 60 epoch，未启用 log transform 或 normalize。依据验证 MAE 保存最佳模型；微调记录的最佳 epoch 为 44。
 
-直接迁移在 Y 轴上误差明显，支持进一步分析坐标范围、场景几何和计数分布差异。微调与从头训练的 MAE 接近；目前只有单种子记录，不据此宣称某种初始化策略显著更优。
+直接迁移在 Y 轴上误差明显，支持进一步分析坐标范围、场景几何和计数分布差异。目前只有单种子记录，尚不能推断多次实验的稳定性。
 
 结果文件：
 
 - `render_new/data/denali0917/pretrained_zero_shot_metrics.json`
 - `render_new/data/denali0917/metrics.json`
-- `render_new/data/denali0917_v2/metrics.json`
 - 指标实现：`denali-main/benchmark/main_table/metrics.py`
 
 ## 代码导航
@@ -101,8 +99,6 @@ TAL 噪声实验另有独立脚本。下表对应 `my-data` 的 Poisson 数据�
 
 ```powershell
 # 在工作区根目录执行；以下命令依据参数定义整理，本轮未运行
-python render_new/finetune_my_data_denali0917.py --from-scratch --epochs 60 --batch-size 64 --lr 0.001 --seed 42 --out-dir outputs/scratch_review
-
 python render_new/finetune_my_data_denali0917.py --epochs 60 --batch-size 64 --lr 0.001 --seed 42 --out-dir outputs/finetune_review
 ```
 
@@ -119,4 +115,10 @@ python render_new/finetune_my_data_denali0917.py --epochs 60 --batch-size 64 --l
 
 ## 来源与致谢
 
-本项目使用 Project Chrono 场景框架、Mitsuba 3 / mitransient 渲染工具，以及 DENALI 的定位模型和评估模块。本次未包含 `paper_nature2026` 论文复现代码与 TAL 工具链。详见 [第三方说明](THIRD_PARTY_NOTICES.md)。保留第三方版权声明，不将上游框架或论文算法归为个人原创。
+本项目使用 Project Chrono 场景框架、Mitsuba 3 / mitransient 渲染工具，以及 DENALI 的定位模型和评估模块。本次未包含 `paper_nature2026` 论文复现代码。详见 [第三方说明](THIRD_PARTY_NOTICES.md)。保留第三方版权声明，不将上游框架或论文算法归为个人原创。
+
+## 数据存放说明
+
+`my-data/data/` 存放生成的直方图数组（本地 120 个条件目录、12,000 个 `.npy` 文件，展开后 36,000 条样本），不随仓库分发。
+
+`render_new/data/denali0917/` 是实验输出目录，不是直方图数据集：本地包含权重、指标、训练历史和数据划分清单；仓库仅保留 JSON 记录。`train.txt`、`val.txt`、`test.txt` 是样本索引，不是直方图本体。

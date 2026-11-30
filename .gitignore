@@ -13,6 +13,4 @@ my-data/data/
 my-data/_clean/
 render_new/data/**
 !render_new/data/denali0917/
-!render_new/data/denali0917_v2/
 !render_new/data/denali0917/*.json
-!render_new/data/denali0917_v2/*.json
