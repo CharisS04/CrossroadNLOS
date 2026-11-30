@@ -9,8 +9,13 @@ outputs/
 *.npy
 *.npz
 *.joblib
-my-data/data/
-my-data/_clean/
+render_new/data/my-data/data/
+render_new/data/my-data/_clean/
 render_new/data/**
+!render_new/data/my-data/
+!render_new/data/my-data/generate_dataset.py
+!render_new/data/my-data/metadata.json
+!render_new/data/my-data/assets/
+!render_new/data/my-data/assets/bike_positions.json
 !render_new/data/denali0917/
 !render_new/data/denali0917/*.json

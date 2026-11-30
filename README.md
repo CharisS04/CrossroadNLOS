@@ -73,7 +73,7 @@
 | 瞬态渲染与参数处理 | `render_new/render_nlos_three_pixels.py`、`render_nlos_ht_aggregate.py` |
 | 回射材质 | `render_new/retroreflective_bsdf.py` |
 | 光程和峰值分析 | `render_new/nlos_geometry_expect.py`、`nlos_peak_gate.py` |
-| 数据生成 | `my-data/generate_dataset.py` |
+| 数据生成 | `render_new/data/my-data/generate_dataset.py` |
 | 定位训练 | `render_new/finetune_my_data_denali0917.py` |
 | 直接迁移评估 | `render_new/eval_pretrained_on_mydata.py` |
 | 复现与依赖说明 | [docs/reproduction.md](docs/reproduction.md) |
@@ -110,6 +110,6 @@ python render_new/finetune_my_data_denali0917.py --epochs 60 --batch-size 64 --l
 
 ## 数据存放说明
 
-`my-data/data/` 存放生成的直方图数组（本地 120 个条件目录、12,000 个 `.npy` 文件，展开后 36,000 条样本），不随仓库分发。
+`render_new/data/my-data/data/` 存放生成的直方图数组（本地 120 个条件目录、12,000 个 `.npy` 文件，展开后 36,000 条样本），不随仓库分发。
 
 `render_new/data/denali0917/` 是实验输出目录，不是直方图数据集：本地包含权重、指标、训练历史和数据划分清单；仓库仅保留 JSON 记录。`train.txt`、`val.txt`、`test.txt` 是样本索引，不是直方图本体。

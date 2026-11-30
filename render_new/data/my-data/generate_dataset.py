@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate DENALI-layout bike NLOS dataset under workspace/my-data/.
+"""Generate DENALI-layout bike NLOS dataset under workspace/render_new/data/my-data/.
 
 Factor design (→ 36_000 exploded samples):
   15 yaw (0°, 24°, …, 336°) × 2 materials (a=full retro, b=vest-only retro)
@@ -8,7 +8,7 @@ Factor design (→ 36_000 exploded samples):
 
 Layout (mirrors DENALI raw captures)::
 
-  my-data/
+  render_new/data/my-data/
     assets/bike_positions.json
     metadata.json
     data/
@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 
 MY_DATA = Path(__file__).resolve().parent
-WORKSPACE = MY_DATA.parent
+WORKSPACE = MY_DATA.parents[2]
 RENDER = WORKSPACE / "render_new"
 CROSSROADS = WORKSPACE / "chrono-main" / "src" / "demos" / "vehicle" / "crossroads"
 for p in (str(RENDER), str(CROSSROADS)):

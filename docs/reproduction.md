@@ -14,9 +14,9 @@ This reads the two saved experiment reports, checks coordinate metric consistenc
 
 Use a separate environment. Install a PyTorch build suitable for your machine, then install `requirements.txt`. Dependency versions are not locked because the complete original environment has not been exported; a fresh-install reproduction is still pending. The original rendering notes report Mitsuba 3.8.0 / mitransient 1.3.0, but this is not a verified lock file.
 
-Keep the repository layout: `render_new`, `my-data`, `denali-main` and `chrono-main` are siblings. Training imports the DENALI benchmark source subset; rendering imports the custom scene helpers under `chrono-main/src/demos/vehicle/crossroads`.
+Keep the repository layout: `render_new`, `denali-main` and `chrono-main` are siblings; the dataset tools and labels live in `render_new/data/my-data`. Training imports the DENALI benchmark source subset; rendering imports the custom scene helpers under `chrono-main/src/demos/vehicle/crossroads`.
 
-The full dataset and pretrained weights are not bundled. For the saved 36,000-sample experiment, restore the author's generated data to `my-data/data`, or pass `--data-dir` to the training command. `my-data/assets/bike_positions.json` contains the 100 position labels. Generating the full dataset requires CUDA rendering and can be expensive; use `python my-data/generate_dataset.py --help` to inspect available controls first.
+The full dataset and pretrained weights are not bundled. For the saved 36,000-sample experiment, restore the author's generated data to `render_new/data/my-data/data`, or pass `--data-dir` to the training command. `render_new/data/my-data/assets/bike_positions.json` contains the 100 position labels. Generating the full dataset requires CUDA rendering and can be expensive; use `python render_new/data/my-data/generate_dataset.py --help` to inspect available controls first.
 
 For fine-tuning, obtain a trusted DENALI `reg_1dcnn.pth` checkpoint from the upstream project or your own previous run, then pass its path:
 
@@ -49,4 +49,4 @@ The target is `demo_VEH_Crossroads`. Vehicle resources must be available from th
 
 Light conditions in the main dataset are post-processing approximations, not independent lighting renders. Three Poisson repeats share a clean rendered signal. The 30 object identifiers encode yaw/reflective configurations, not 30 semantic classes. The train/validation/test grouping holds out locations within one scene; it does not demonstrate generalization to a new scene or real hardware.
 
-The local `render_new/data/denali0917/` directory is a training-output directory (checkpoint, reports and sample-index lists). The histogram arrays are stored under `my-data/data/*_NLOSdata/spad_histogram/*.npy`. A raw file stores three repeats; the loader expands these into individual inputs.
+The local `render_new/data/denali0917/` directory is a training-output directory (checkpoint, reports and sample-index lists). The histogram arrays are stored under `render_new/data/my-data/data/*_NLOSdata/spad_histogram/*.npy`. A raw file stores three repeats; the loader expands these into individual inputs.

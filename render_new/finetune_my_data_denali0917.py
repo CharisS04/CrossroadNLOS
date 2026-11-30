@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Fine-tune DENALI MediumConv1DNetReg on my-data → render_new/data/denali0917.
 
-Reads DENALI-layout folders under my-data/data/:
+Reads DENALI-layout folders under render_new/data/my-data/data/:
   {obj}_{size}_3x3_{light}_NLOSdata/spad_histogram/{loc:03d}.npy  shape (3,3,3,128)
 explodes the 3 repeats into separate (3,3,128) samples. Labels from
-my-data/assets/bike_positions.json (frame{k}_tag1 → [x,y,z]).
+render_new/data/my-data/assets/bike_positions.json (frame{k}_tag1 → [x,y,z]).
 
 Split is location-grouped 70/15/15 over the 100 gantry ids (same loc never
 crosses train/val/test). Init from reg_1dcnn.pth unless --from-scratch.
@@ -35,8 +35,8 @@ from main_table.metrics import compute_regression_metrics  # noqa: E402
 from main_table.models import MediumConv1DNetReg  # noqa: E402
 from main_table.training import set_random_seed  # noqa: E402
 
-DEFAULT_DATA = WORKSPACE / "my-data" / "data"
-DEFAULT_POS = WORKSPACE / "my-data" / "assets" / "bike_positions.json"
+DEFAULT_DATA = ROOT / "data" / "my-data" / "data"
+DEFAULT_POS = ROOT / "data" / "my-data" / "assets" / "bike_positions.json"
 DEFAULT_CKPT = (
     WORKSPACE / "denali-main" / "benchmark" / "main_table" / "checkpoints" / "reg_1dcnn.pth"
 )
