@@ -82,23 +82,6 @@
 | 直接迁移评估 | `render_new/eval_pretrained_on_mydata.py` |
 | 复现与依赖说明 | [docs/reproduction.md](docs/reproduction.md) |
 
-## 快速查看
-
-无需安装训练依赖，可运行 `python scripts/report_results.py` 核对已保存的指标与位置划分。
-
-## 复现入口
-
-仓库保留原实验目录名称及相对导入关系，只包含需要的 Chrono 场景代码和 DENALI benchmark 源码子集。完整环境尚未在全新安装中验证。需要 Chrono、Mitsuba / mitransient、PyTorch，以及脚本所引用的 DENALI benchmark 模块；渲染代码使用 `cuda_ad_rgb`。
-
-准备好数据后，可按以下入口复现训练设置。请为输出指定新目录，避免覆盖已有实验记录。
-
-```powershell
-# 在工作区根目录执行；以下命令依据参数定义整理，本轮未运行
-python render_new/finetune_my_data_denali0917.py --epochs 60 --batch-size 64 --lr 0.001 --seed 42 --out-dir outputs/finetune_review
-```
-
-直接迁移脚本支持 `--init-ckpt`、`--data-dir`、`--positions` 和 `--out`；默认输出到 `outputs/zero_shot/metrics.json`。训练默认输出到 `outputs/finetune`，避免覆盖已保存的实验记录。数据生成脚本会调用渲染链路，不建议将完整数据重建作为首次快速体验入口。
-
 ## 局限与下一步
 
 - 结果来自自建仿真数据，尚不能代表真实 SPAD 设备表现。
