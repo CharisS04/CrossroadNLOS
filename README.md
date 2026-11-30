@@ -21,16 +21,7 @@
 
 ## 方法流程
 
-```mermaid
-flowchart LR
-    A[Chrono 路口场景] --> B[几何与位姿 JSON]
-    B --> C[Mitsuba 3 与 mitransient]
-    C --> D[干净瞬态直方图]
-    D --> E[光照后处理与 Poisson 采样]
-    E --> F[3×3×128 输入]
-    F --> G[DENALI 1D CNN 基线]
-    G --> H[隐藏目标 x y 坐标]
-```
+![方法流程：场景建模、瞬态渲染、直方图处理与 CNN 定位](docs/assets/method-flow.png)
 
 下表对应 `my-data` 的 Poisson 数据生成流程。
 
