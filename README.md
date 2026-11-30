@@ -21,7 +21,7 @@
 
 ## 方法流程
 
-![方法流程：场景建模、瞬态渲染、直方图处理与 CNN 定位](docs/assets/method-flow.png)
+<img src="docs/assets/method-flow.png" alt="方法流程：场景建模、瞬态渲染、直方图处理与 CNN 定位" width="594" />
 
 下表对应 `my-data` 的 Poisson 数据生成流程。
 
